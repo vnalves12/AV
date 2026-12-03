@@ -1,0 +1,25 @@
+name: CI - Cadastro de Produtos
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validar-projeto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar sintaxe e compilar arquivos
+        run: python -m compileall -q app.py tests
+
+      - name: Executar testes automatizados
+        run: python -m unittest discover -s tests -v
